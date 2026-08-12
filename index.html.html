@@ -1,0 +1,999 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Visuals by Ahmad — AI Video Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0B0B0E;
+      --panel: #16161B;
+      --panel-2: #1D1D24;
+      --line: #2A2A33;
+      --text: #F5F3EE;
+      --muted: #9B9AA3;
+      --violet: #8B5CF6;
+      --violet-dim: #4C3B82;
+      --flame: #FF5A36;
+      --focus: #FFD166;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', sans-serif;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    .mono {
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    ::selection {
+      background: var(--violet);
+      color: #fff;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 3px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      * {
+        animation: none !important;
+        transition: none !important;
+      }
+    }
+
+    .wrap {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 28px;
+    }
+
+    /* ---------- NAV ---------- */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 50;
+      background: rgba(11, 11, 14, 0.85);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    nav .wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 68px;
+    }
+
+    .logo {
+      font-family: 'Archivo Black', sans-serif;
+      font-size: 15px;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+    }
+
+    .logo span {
+      color: var(--flame);
+    }
+
+    .navlinks {
+      display: flex;
+      gap: 32px;
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .navlinks a {
+      text-decoration: none;
+      color: var(--muted);
+      transition: color .2s;
+    }
+
+    .navlinks a:hover {
+      color: var(--text);
+    }
+
+    @media (max-width:640px) {
+      .navlinks {
+        display: none;
+      }
+    }
+
+    /* ---------- FILMSTRIP DECOR ---------- */
+    .filmstrip {
+      display: flex;
+      gap: 6px;
+      height: 14px;
+      align-items: center;
+    }
+
+    .filmstrip .hole {
+      width: 8px;
+      height: 8px;
+      border-radius: 2px;
+      background: var(--line);
+    }
+
+    /* ---------- HERO ---------- */
+    header.hero {
+      padding: 180px 0 100px;
+      position: relative;
+      border-bottom: 1px solid var(--line);
+      background:
+        radial-gradient(600px 300px at 85% 10%, rgba(139, 92, 246, 0.18), transparent 70%),
+        radial-gradient(500px 260px at 10% 90%, rgba(255, 90, 54, 0.10), transparent 70%);
+    }
+
+    .eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: var(--flame);
+      margin-bottom: 22px;
+    }
+
+    .eyebrow .dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--flame);
+    }
+
+    h1.title {
+      font-family: 'Archivo Black', sans-serif;
+      font-size: clamp(40px, 7vw, 84px);
+      line-height: 0.98;
+      letter-spacing: -1px;
+      max-width: 900px;
+    }
+
+    h1.title .accent {
+      color: var(--violet);
+    }
+
+    .hero-sub {
+      margin-top: 26px;
+      max-width: 560px;
+      font-size: 18px;
+      color: var(--muted);
+    }
+
+    .hero-cta {
+      display: flex;
+      gap: 16px;
+      margin-top: 40px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      padding: 14px 26px;
+      border-radius: 2px;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: transform .15s ease, background .2s ease;
+    }
+
+    .btn-solid {
+      background: var(--text);
+      color: var(--bg);
+      font-weight: 600;
+    }
+
+    .btn-solid:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-line {
+      border: 1px solid var(--line);
+      color: var(--text);
+    }
+
+    .btn-line:hover {
+      border-color: var(--violet);
+    }
+
+    .hero-strip {
+      margin-top: 70px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 56px;
+      align-items: center;
+    }
+
+    @media (max-width:900px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .hero-media {
+      aspect-ratio: 4/5;
+      border-radius: 6px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      background: var(--panel);
+      position: relative;
+    }
+
+    .hero-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    @media (max-width:900px) {
+      .hero-media {
+        max-width: 420px;
+        margin: 48px auto 0;
+      }
+    }
+
+    /* ---------- SECTION LABELS ---------- */
+    .section {
+      padding: 110px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 20px;
+      margin-bottom: 56px;
+      flex-wrap: wrap;
+    }
+
+    .section-tag {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: var(--violet);
+      margin-bottom: 14px;
+    }
+
+    .section-title {
+      font-family: 'Archivo Black', sans-serif;
+      font-size: clamp(28px, 4vw, 44px);
+      max-width: 640px;
+      letter-spacing: -0.5px;
+    }
+
+    .section-note {
+      max-width: 320px;
+      color: var(--muted);
+      font-size: 14px;
+      text-align: right;
+    }
+
+    @media (max-width:700px) {
+      .section-note {
+        text-align: left;
+      }
+    }
+
+    /* ---------- PROCESS TIMELINE (signature element) ---------- */
+    .timeline {
+      position: relative;
+    }
+
+    .timeline::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 46px;
+      height: 1px;
+      background: var(--line);
+    }
+
+    .stages {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 0;
+    }
+
+    @media (max-width:900px) {
+      .stages {
+        grid-template-columns: 1fr;
+        gap: 36px;
+      }
+
+      .timeline::before {
+        display: none;
+      }
+    }
+
+    .stage {
+      position: relative;
+      padding-right: 18px;
+    }
+
+    .stage-num {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 26px;
+    }
+
+    .stage-num .node {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: var(--bg);
+      border: 2px solid var(--violet);
+      z-index: 2;
+      box-shadow: 0 0 0 5px var(--bg);
+    }
+
+    .stage h3 {
+      font-family: 'Archivo Black', sans-serif;
+      font-size: 17px;
+      margin-bottom: 10px;
+      letter-spacing: -0.3px;
+    }
+
+    .stage p {
+      font-size: 13.5px;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+
+    .stage-tools {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .tool-chip {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10.5px;
+      color: var(--text);
+      border: 1px solid var(--line);
+      padding: 4px 8px;
+      border-radius: 2px;
+      background: var(--panel);
+    }
+
+    .stage-tc {
+      margin-top: 16px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      color: var(--flame);
+    }
+
+    /* ---------- VIDEO SHOWCASE ---------- */
+    .video-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    @media (max-width:900px) {
+      .video-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width:640px) {
+      .video-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .vcard {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      overflow: hidden;
+      transition: border-color .2s ease;
+    }
+
+    .vcard:hover {
+      border-color: var(--violet-dim);
+    }
+
+    .vframe {
+      aspect-ratio: 9/16;
+      position: relative;
+      background:
+        linear-gradient(160deg, var(--panel-2), var(--bg));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .vframe .play {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      border: 1.5px solid var(--muted);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--muted);
+    }
+
+    .vframe .play::after {
+      content: "";
+      border-left: 12px solid currentColor;
+      border-top: 8px solid transparent;
+      border-bottom: 8px solid transparent;
+      margin-left: 3px;
+    }
+
+    .vframe .placeholder-label {
+      position: absolute;
+      bottom: 12px;
+      left: 12px;
+      right: 12px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 9.5px;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      text-align: center;
+      opacity: 0.8;
+    }
+
+    .vframe .tc-bar {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      color: var(--flame);
+      background: rgba(0, 0, 0, 0.5);
+      padding: 3px 7px;
+      border-radius: 2px;
+      z-index: 2;
+    }
+
+    .vframe video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      background: var(--bg);
+    }
+
+    .vmeta {
+      padding: 16px 18px;
+    }
+
+    .vmeta h4 {
+      font-size: 15px;
+      margin-bottom: 8px;
+    }
+
+    .vmeta .desc {
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    /* ---------- TOOLS ---------- */
+    .tool-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1px;
+      background: var(--line);
+      border: 1px solid var(--line);
+    }
+
+    @media (max-width:800px) {
+      .tool-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .tool-cell {
+      background: var(--bg);
+      padding: 28px 24px;
+    }
+
+    .tool-cell .k {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 14px;
+    }
+
+    .tool-cell .v-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .tool-cell .v {
+      font-family: 'Archivo Black', sans-serif;
+      font-size: 17px;
+      letter-spacing: -0.3px;
+    }
+
+    .tool-cell .d {
+      font-size: 12.5px;
+      color: var(--muted);
+      margin-top: 12px;
+    }
+
+    .tool-icon {
+      position: relative;
+      flex: none;
+      width: 100px;
+      height: 100px;
+      /* border-radius: 9px; */
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      color: var(--violet);
+      overflow: hidden;
+    }
+
+    .tool-icon svg {
+      width: 20px;
+      height: 20px;
+    }
+
+    .tool-icon img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      padding: 6px;
+      background: var(--panel);
+      border-radius: 10px;
+    }
+
+    /* ---------- CASE STUDIES ---------- */
+    .case {
+      display: grid;
+      grid-template-columns: 1fr 1.4fr;
+      gap: 40px;
+      padding: 36px 0;
+      border-top: 1px solid var(--line);
+    }
+
+    .case:last-child {
+      border-bottom: none;
+    }
+
+    @media (max-width:800px) {
+      .case {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .case .num {
+      font-family: 'JetBrains Mono', monospace;
+      color: var(--violet);
+      font-size: 13px;
+      margin-bottom: 8px;
+    }
+
+    .case h3 {
+      font-family: 'Archivo Black', sans-serif;
+      font-size: 24px;
+      margin-bottom: 10px;
+    }
+
+    .case .role {
+      color: var(--muted);
+      font-size: 13px;
+      margin-bottom: 18px;
+    }
+
+    .case-body p {
+      font-size: 14px;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    .case-body strong {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    /* ---------- CONTACT / FOOTER ---------- */
+    footer {
+      padding: 110px 0 60px;
+    }
+
+    .contact-title {
+      font-family: 'Archivo Black', sans-serif;
+      font-size: clamp(32px, 6vw, 64px);
+      letter-spacing: -1px;
+      max-width: 700px;
+    }
+
+    .contact-sub {
+      color: var(--muted);
+      margin-top: 20px;
+      max-width: 480px;
+      font-size: 15px;
+    }
+
+    .foot-bottom {
+      margin-top: 90px;
+      padding-top: 26px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <nav>
+    <div class="wrap">
+      <div class="logo">Visuals by Ahmad</div>
+      <div class="navlinks">
+        <a href="#process">Process</a>
+        <a href="#work">Work</a>
+        <a href="#tools">Tools</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="wrap">
+      <div class="hero-grid">
+        <div>
+          <div class="eyebrow"><span class="dot"></span> AI VIDEO PRODUCTION</div>
+          <h1 class="title">From script<br>to <span class="accent">screen.</span></h1>
+          <p class="hero-sub">I plan, generate, voice, and edit AI-produced video content for brands — every clip built
+            through the same five-stage process, start to finish.</p>
+          <div class="hero-cta">
+            <a href="#work" class="btn btn-solid">See the work</a>
+            <a href="#process" class="btn btn-line">How it's made</a>
+          </div>
+        </div>
+        <!-- Replace src below with your own photo/portrait or brand image -->
+        <div class="hero-media">
+          <img src="https://drive.google.com/thumbnail?id=1es680t1MTSPfWEsJYXkZxF4g-uVRD5Ma&sz=w1000" alt="Visuals by Ahmad">
+        </div>
+      </div>
+      <div class="hero-strip filmstrip">
+        <!-- decorative filmstrip -->
+        <script>document.write('<div class="hole"></div>'.repeat(40));</script>
+      </div>
+    </div>
+  </header>
+
+  <!-- ================= PROCESS ================= -->
+  <section class="section" id="process">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <div class="section-tag">01 — Process</div>
+          <div class="section-title">Every video follows the same timeline.</div>
+        </div>
+        <div class="section-note">No shortcuts from prompt to post. Five stages, every project, so quality stays
+          consistent.</div>
+      </div>
+
+      <div class="timeline">
+        <div class="stages">
+
+          <div class="stage">
+            <div class="stage-num"><span class="node"></span> 01 / IDEA</div>
+            <h3>Idea &amp; concept</h3>
+            <p>Research the brand, audience, and platform trends to land on a concept worth building — before a single
+              word is scripted.</p>
+            <div class="stage-tools"><span class="tool-chip">Research</span><span class="tool-chip">Concepting</span>
+            </div>
+          </div>
+
+          <div class="stage">
+            <div class="stage-num"><span class="node"></span> 02 / SCRIPT</div>
+            <h3>Script &amp; concept</h3>
+            <p>Define the hook, message, and pacing before any generation starts. Written for the platform, not just the
+              product.</p>
+            <div class="stage-tools"><span class="tool-chip">Scriptwriting</span><span
+                class="tool-chip">Storyboarding</span></div>
+          </div>
+
+          <div class="stage">
+            <div class="stage-num"><span class="node"></span> 03 / GENERATE</div>
+            <h3>AI video generation</h3>
+            <p>Scenes generated shot-by-shot with prompt engineering for consistent style, framing, and motion.</p>
+            <div class="stage-tools"><span class="tool-chip">Google Flow</span><span class="tool-chip">Veo</span></div>
+          </div>
+
+          <div class="stage">
+            <div class="stage-num"><span class="node"></span> 04 / VOICE</div>
+            <h3>Voice &amp; audio</h3>
+            <p>Voiceover, dialogue, and sound design layered in — matched to tone and timed to the visual cuts.</p>
+            <div class="stage-tools"><span class="tool-chip">ElevenLabs</span></div>
+          </div>
+
+          <div class="stage" style="padding-right:0;">
+            <div class="stage-num"><span class="node"></span> 05 / EDIT</div>
+            <h3>Assembly &amp; edit</h3>
+            <p>Clips stitched, timed, and synced. Pacing tightened so nothing overstays its welcome.</p>
+            <div class="stage-tools"><span class="tool-chip">ffmpeg</span><span class="tool-chip">Premiere Pro</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= WORK / VIDEO SHOWCASE ================= -->
+  <section class="section" id="work">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <div class="section-tag">02 — Selected work</div>
+          <div class="section-title">Watch the finished clips.</div>
+        </div>
+      </div>
+
+      <div class="video-grid">
+
+        <div class="vcard">
+          <div class="vframe">
+            <div class="tc-bar">00:24</div>
+            <iframe src="https://drive.google.com/file/d/13QduqSmCm1M2wDeyCMX8DSVGAsYYbzcq/preview" width="100%" height="100%"
+              allow="autoplay" allowfullscreen>
+            </iframe>
+          </div>
+          <div class="vmeta">
+            <h4>Product</h4>
+            <p class="desc">This video is for product promotional and it drives high engaging results for your product.
+            </p>
+          </div>
+        </div>
+
+        <div class="vcard">
+          <div class="vframe">
+            <div class="tc-bar">00:18</div>
+             <iframe
+        src="https://drive.google.com/file/d/1_MoGN9eS2qeSgySm8YtNX9yf8YLAiucD/preview"
+        width="100%"
+        height="100%"
+        allow="autoplay"
+        allowfullscreen>
+    </iframe>
+          </div>
+          <div class="vmeta">
+            <h4>Educational</h4>
+            <p class="desc">This is an educational video of the product for buyers, to clear any confusion related to
+              the product.</p>
+          </div>
+        </div>
+
+        <div class="vcard">
+          <div class="vframe">
+            <div class="tc-bar">00:31</div>
+             <iframe
+        src="https://drive.google.com/file/d/19l_OGq6D9PnLoLzfQrZud928awvk38NH/preview"
+        width="100%"
+        height="100%"
+        allow="autoplay"
+        allowfullscreen>
+    </iframe>
+          </div>
+          <div class="vmeta">
+            <h4>Brand</h4>
+            <p class="desc">This video is for brand promotion and their products.</p>
+          </div>
+        </div>
+
+        <div class="vcard">
+          <div class="vframe">
+            <div class="tc-bar">00:20</div>
+             <iframe
+        src="https://drive.google.com/file/d/15PuCCCjc4GLmQVOmgT26dgp6cZblzDn2/preview"
+        width="100%"
+        height="100%"
+        allow="autoplay"
+        allowfullscreen>
+    </iframe>
+          </div>
+          <div class="vmeta">
+            <h4>Influencer</h4>
+            <p class="desc">This is an AI-generated influencer who promotes your store and products.</p>
+          </div>
+        </div>
+
+        <div class="vcard">
+          <div class="vframe">
+            <div class="tc-bar">00:27</div>
+             <iframe
+        src="https://drive.google.com/file/d/1qNd0V0EMhFZMrb22uSHRMJSiJ5rRJ_g4/preview"
+        width="100%"
+        height="100%"
+        allow="autoplay"
+        allowfullscreen>
+    </iframe>
+          </div>
+          <div class="vmeta">
+            <h4>Pixar</h4>
+            <p class="desc">This is an animated Pixar-style cartoon for kids, and for monetizing your YouTube channel.
+            </p>
+          </div>
+        </div>
+
+        <div class="vcard">
+          <div class="vframe">
+            <div class="tc-bar">00:15</div>
+             <iframe
+        src="https://drive.google.com/file/d/1sw21Ey5iZ7AWaRi5hV_zItcgfHaEFePq/preview"
+        width="100%"
+        height="100%"
+        allow="autoplay"
+        allowfullscreen>
+    </iframe>
+          </div>
+          <div class="vmeta">
+            <h4>Promotional</h4>
+            <p class="desc">A promotional-type video for ads &amp; campaigns to drive leads and audience.</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= TOOLS ================= -->
+  <section class="section" id="tools">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <div class="section-tag">03 — Tools</div>
+          <div class="section-title">What's actually running under the hood.</div>
+        </div>
+      </div>
+
+      <div class="tool-grid">
+        <div class="tool-cell">
+          <div class="k">Generation</div>
+          <div class="v-row">
+            <div class="tool-icon" title="Google Flow / Veo">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+                stroke-linejoin="round">
+                <polygon points="5 3 19 12 5 21 5 3"></polygon>
+              </svg>
+              <!-- Drop your Veo/Google Flow logo file at logos/veo-logo.png -->
+              <img src="https://drive.google.com/thumbnail?id=15MT5tum_Rdmx4jKdRQy09BTshgoPaZpg&sz=w2000" alt="Google Flow / Veo" onerror="this.style.display='none'">
+            </div>
+            <div class="v">Google Flow / Veo</div>
+          </div>
+          <div class="d">Scene generation &amp; prompt engineering</div>
+        </div>
+        <div class="tool-cell">
+          <div class="k">Voice</div>
+          <div class="v-row">
+            <div class="tool-icon" title="ElevenLabs">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+                stroke-linejoin="round">
+                <line x1="4" y1="9" x2="4" y2="15"></line>
+                <line x1="9" y1="5" x2="9" y2="19"></line>
+                <line x1="14" y1="2" x2="14" y2="22"></line>
+                <line x1="19" y1="7" x2="19" y2="17"></line>
+              </svg>
+              <!-- Drop your ElevenLabs logo file at logos/elevenlabs-logo.png -->
+              <img src="https://drive.google.com/thumbnail?id=1HJV3J0n_GDwVzG3laar11QWmQ926O3m6&sz=w2000" alt="ElevenLabs" onerror="this.style.display='none'">
+            </div>
+            <div class="v">ElevenLabs</div>
+          </div>
+          <div class="d">Voiceover, dialogue, audio matching</div>
+        </div>
+        <div class="tool-cell">
+          <div class="k">Script</div>
+          <div class="v-row">
+            <div class="tool-icon" title="ChatGPT">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+                stroke-linejoin="round">
+                <path d="M20 15a2 2 0 0 1-2 2H8l-4 4V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2z"></path>
+                <path d="M9 10h.01"></path>
+                <path d="M13 10h.01"></path>
+                <path d="M17 10h.01"></path>
+              </svg>
+              <!-- Drop your ChatGPT logo file at logos/chatgpt-logo.png -->
+              <img src="https://drive.google.com/thumbnail?id=1drgo2eB9toMOSLS8o-3So7SuDPJwHZPV&sz=w2000" alt="ChatGPT" onerror="this.style.display='none'">
+            </div>
+            <div class="v">ChatGPT</div>
+          </div>
+          <div class="d">Idea generation &amp; script writing</div>
+        </div>
+        <div class="tool-cell">
+          <div class="k">Finishing</div>
+          <div class="v-row">
+            <div class="tool-icon" title="Adobe Premiere Pro">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+                stroke-linejoin="round">
+                <rect x="3" y="3" width="18" height="18" rx="3"></rect>
+                <path d="M8 8v8l8-4-8-4z"></path>
+              </svg>
+              <!-- Drop your Adobe Premiere Pro logo file at logos/premiere-pro-logo.png -->
+              <img src="https://drive.google.com/thumbnail?id=1VY8k6kk743IS4NDLFA7l7rvenyq1mqz3&sz=w2000" alt="Adobe Premiere Pro" onerror="this.style.display='none'">
+            </div>
+            <div class="v">Premiere Pro</div>
+          </div>
+          <div class="d">Color, captions, final export</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CONTACT ================= -->
+  <footer id="contact">
+    <div class="wrap">
+      <div class="section-tag">04 — Get in touch</div>
+      <div class="contact-title">Have a brand video in mind?</div>
+      <p class="contact-sub">Send a brief and I'll walk you through what the script-to-screen process looks like for
+        your product.</p>
+      <div class="hero-cta">
+        <a href="https://wa.me/923096987191" class="btn btn-solid">WhatsApp: +92 309 6987191</a>
+      </div>
+
+      <div class="foot-bottom">
+        <div>Visuals by Ahmad — Powered by QuicksLogics</div>
+        <div>AI Video Production</div>
+      </div>
+    </div>
+  </footer>
+
+</body>
+
+</html>
